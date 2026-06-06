@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: .
+      target: runtime
+    image: versai-agent-sandbox
+    ports:
+      - "8000:8000"
+    environment:
+      WORKER_COUNT: "4"
+      QUEUE_MAX_SIZE: "100"
+      MAX_HEALING_ATTEMPTS: "3"
+    volumes:
+      - ./src:/app/src
+    healthcheck:
+      test:
+        - "CMD"
+        - "python"
+        - "-c"
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)"
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  # Run the suite with: docker compose run --rm test
+  test:
+    build:
+      context: .
+      target: test
+    image: versai-agent-sandbox-test
+    environment:
+      MAX_HEALING_ATTEMPTS: "3"
+    volumes:
+      - ./src:/app/src
+      - ./tests:/app/tests
+    command: ["pytest"]

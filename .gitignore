@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Environments / secrets
+.venv/
+venv/
+.env
+*recovery-codes*.txt
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
